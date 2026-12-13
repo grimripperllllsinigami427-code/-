@@ -2,10 +2,10 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>QUICK QUIZ</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--p:#17233b;--line:#3a4b69;--t:#f4f7ff;--m:#aab8d0;--a:#68d8c5;--g:#f5c96b}*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% -15%,#2a4167,#0b1020 55%);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif}button,input,select{font:inherit;touch-action:manipulation}button{-webkit-appearance:none;appearance:none;border:0;border-radius:11px;padding:12px 17px;min-height:44px;background:var(--a);color:#07151a;font-weight:800;cursor:pointer}button:disabled{opacity:.45}.sub{background:#1b2943;border:1px solid var(--line);color:var(--t)}header,main{max-width:820px;margin:auto;padding:20px}header{display:flex;justify-content:space-between}.logo{font-weight:950;letter-spacing:.13em}.logo span,.eyebrow{color:var(--a)}main{padding-top:8px}.screen{display:none}.screen.active{display:block}.hero{text-align:center;padding:34px 0 24px}.hero h1{font-size:clamp(40px,8vw,64px);margin:8px}.hero p,.muted,.notice{color:var(--m)}.panel{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.18em}.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mode{min-height:120px;text-align:left;background:linear-gradient(145deg,#1c2a46,#121c30);border:1px solid var(--line);color:var(--t)}.mode strong{display:block;font-size:19px;margin:8px 0}.mode small{color:var(--m);font-weight:500}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.field{display:grid;gap:7px;flex:1;min-width:145px;margin:10px 0}.field label,.muted,.notice{font-size:13px;color:var(--m)}select,input{-webkit-appearance:none;appearance:none;width:100%;font-size:16px;min-height:44px;background:#0d1729;color:var(--t);border:1px solid var(--line);border-radius:10px;padding:12px}.title{font-size:25px;margin:8px 0}.rules{line-height:1.9;color:var(--m);padding-left:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;color:var(--m)}.qcard{margin:16px 0;padding:clamp(24px,5vw,40px);min-height:190px;border-radius:18px;background:linear-gradient(145deg,#1d2c49,#111b30);border:1px solid #435878;display:flex;flex-direction:column;justify-content:center}.qtext{font-size:clamp(26px,5vw,39px);font-weight:850;line-height:1.55;margin-top:15px;overflow-wrap:anywhere}.answer{margin-top:16px}.answer input{font-size:16px;padding:15px}.answer button{margin-top:10px}.score{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--m);font-size:13px}.timer{font-size:26px;font-weight:900}.buzz{display:block;margin:18px auto 12px;font-size:18px;min-width:160px;padding:12px 24px}.status{min-height:28px;margin:12px 0;color:var(--g);font-weight:750;line-height:1.6}.reason{font-size:13px;color:var(--m);font-weight:500;margin-top:4px}.bar{height:6px;background:#091222;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);width:0}.hidden{display:none!important}.result{text-align:center;padding:35px 15px}.big{font-size:42px;font-weight:950;margin:16px}.subbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.msg{font-size:13px;color:var(--g);margin-top:8px}.keyrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.keyrow input{flex:1;min-width:200px}.roombox{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.code{font-size:26px;font-weight:950;letter-spacing:.18em;color:var(--a);margin:6px 0}footer{text-align:center;color:#74839d;font-size:11px;padding:20px}@media(max-width:620px){.modegrid{grid-template-columns:1fr}.mode{min-height:unset}.panel{padding:17px}.hero{padding:22px 0}.qcard{min-height:160px}}
+:root{color-scheme:dark;--bg:#0b1020;--p:#17233b;--line:#3a4b69;--t:#f4f7ff;--m:#aab8d0;--a:#68d8c5;--g:#f5c96b}*{box-sizing:border-box}body{margin:0;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% -15%,#2a4167,#0b1020 55%);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif}button,input,select{font:inherit;touch-action:manipulation}button{-webkit-appearance:none;appearance:none;border:0;border-radius:11px;padding:12px 17px;min-height:44px;background:var(--a);color:#07151a;font-weight:800;cursor:pointer}button:disabled{opacity:.45}.sub{background:#1b2943;border:1px solid var(--line);color:var(--t)}header,main{max-width:820px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.logo{font-weight:950;letter-spacing:.13em}.logo span,.eyebrow{color:var(--a)}main{padding-top:8px}.screen{display:none}.screen.active{display:block}.hero{text-align:center;padding:34px 0 24px}.hero h1{font-size:clamp(40px,8vw,64px);margin:8px}.hero p,.muted,.notice{color:var(--m)}.panel{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.18em}.modegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mode{min-height:120px;text-align:left;background:linear-gradient(145deg,#1c2a46,#121c30);border:1px solid var(--line);color:var(--t)}.mode strong{display:block;font-size:19px;margin:8px 0}.mode small{color:var(--m);font-weight:500}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.field{display:grid;gap:7px;flex:1;min-width:145px;margin:10px 0}.field label,.muted,.notice{font-size:13px;color:var(--m)}select,input{-webkit-appearance:none;appearance:none;width:100%;font-size:16px;min-height:44px;background:#0d1729;color:var(--t);border:1px solid var(--line);border-radius:10px;padding:12px}.title{font-size:25px;margin:8px 0}.rules{line-height:1.9;color:var(--m);padding-left:20px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;color:var(--m)}.qcard{margin:16px 0;padding:clamp(24px,5vw,40px);min-height:190px;border-radius:18px;background:linear-gradient(145deg,#1d2c49,#111b30);border:1px solid #435878;display:flex;flex-direction:column;justify-content:center}.qtext{font-size:clamp(26px,5vw,39px);font-weight:850;line-height:1.55;margin-top:15px;overflow-wrap:anywhere}.answer{margin-top:16px}.answer input{font-size:16px;padding:15px}.answer button{margin-top:10px}.score{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--m);font-size:13px}.timer{font-size:26px;font-weight:900}.buzz{display:block;margin:18px auto 12px;font-size:18px;min-width:160px;padding:12px 24px}.status{min-height:28px;margin:12px 0;color:var(--g);font-weight:750;line-height:1.6}.reason{font-size:13px;color:var(--m);font-weight:500;margin-top:4px}.bar{height:6px;background:#091222;border-radius:9px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);width:0}.hidden{display:none!important}.result{text-align:center;padding:35px 15px}.big{font-size:42px;font-weight:950;margin:16px}.subbox{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.msg{font-size:13px;color:var(--g);margin-top:8px}.keyrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.keyrow input{flex:1;min-width:200px}.roombox{background:#0d1729;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.code{font-size:26px;font-weight:950;letter-spacing:.18em;color:var(--a);margin:6px 0}footer{text-align:center;color:#74839d;font-size:11px;padding:20px}@media(max-width:620px){.modegrid{grid-template-columns:1fr}.mode{min-height:unset}.panel{padding:17px}.hero{padding:22px 0}.qcard{min-height:160px}}
 </style>
 <body>
-<header><div class="logo">QUICK <span>QUIZ</span></div><span class="pill" id="judgeBadge">AI判定：待機中</span></header>
+<header><div class="logo">QUICK <span>QUIZ</span></div><div class="row" style="gap:8px"><button type="button" class="sub" id="soundToggle" style="min-height:34px;padding:5px 11px;font-size:12px">効果音：ON</button><span class="pill" id="judgeBadge">AI判定：待機中</span></div></header>
 <main>
 <section id="home" class="screen active">
  <div class="hero"><div class="eyebrow">LEARN BY PLAYING</div><h1>QUICK QUIZ</h1><p>知識を、早押しで自分のものに。</p></div>
@@ -15,6 +15,7 @@
  <button class="mode" data-mode="ai">◇<strong>VS AI</strong><small>AIと早押しで勝負</small></button></div></div>
  <div class="panel"><div class="eyebrow">02 / MATCH SETTINGS</div><h2 class="title">出題設定</h2><div class="row">
  <div class="field"><label>カテゴリー</label><select id="cat"><option value="all">すべて</option></select></div>
+ <div class="field"><label>問題の難易度</label><select id="qdiff"><option value="all">すべて</option><option value="1">難易度 1（超入門）</option><option value="2">難易度 2（入門）</option><option value="3">難易度 3（標準）</option><option value="4">難易度 4（応用）</option><option value="5">難易度 5（難関）</option></select></div>
  <div class="field"><label>出題数</label><select id="round"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div></div>
  <div class="field"><label>AIの難易度（VS AI）</label><select id="level"><option value="1">1 — とても弱い（8〜12秒）</option><option value="2">2 — 弱い（6〜10秒）</option><option value="3" selected>3 — 普通（4〜8秒）</option><option value="4">4 — 強い（2〜6秒）</option><option value="5">5 — とても強い（1〜4秒）</option></select></div>
  <p id="count" class="notice"></p>
@@ -23,7 +24,7 @@
   <div class="row">
    <div>
     <strong>1. 問題データの読み込み（Excel / CSV）</strong>
-    <div class="notice">「カテゴリー・問題文・正解」が入ったエクセルを読み込めます。</div>
+    <div class="notice">「カテゴリー・問題文・正解（・難易度1〜5）」が入ったエクセルを読み込めます。</div>
    </div>
    <div class="row">
     <input type="file" id="excelFile" accept=".xlsx,.csv" class="hidden">
@@ -35,8 +36,8 @@
  </div>
 
  <div class="subbox">
-  <strong>2. AI正誤判定の設定（高速・ゆるめ判定）</strong>
-  <div class="notice">問題文と正解をもとに、言い換え・ひらがな・単位省略などをAIが数秒でゆるめに判定します。</div>
+  <strong>2. AI正誤判定の設定（ゆるめ判定）</strong>
+  <div class="notice">問題文と正解をもとに、言い換え・ひらがな・単位省略などをAIがゆるめに判定します。</div>
   <div class="keyrow">
    <input type="password" id="apiKeyInput" placeholder="Gemini APIキー（AQ... / AIza...）を入力して保存" autocomplete="off">
    <button type="button" id="saveKeyBtn">保存する</button>
@@ -58,7 +59,7 @@
 
   <div class="roombox">
    <strong>① 部屋を作る（ホスト）</strong>
-   <div class="notice">現在のカテゴリー・出題数設定で部屋を作成します。</div>
+   <div class="notice">現在の出題設定で部屋を作成します。</div>
    <div class="row" style="margin-top:10px">
     <button type="button" id="createRoomBtn">部屋を作成してコード発行</button>
     <span class="pill" id="hostStatus">未作成</span>
@@ -90,19 +91,20 @@
  <div id="status" class="status" aria-live="polite"></div><div class="row"><span id="scoreText" class="muted"></span><button id="next" class="hidden">次の問題 →</button></div></div></section>
 
 <section id="result" class="screen"><div class="panel result"><div class="eyebrow">MATCH RESULT</div><h2 id="resultTitle"></h2><div class="big" id="resultScore"></div><p id="resultDetail" class="muted"></p><button id="retry">もう一度</button> <button class="sub" id="homeBtn">メニューへ</button></div></section>
-</main><footer>QUICK QUIZ · Ver.19</footer>
+</main><footer>QUICK QUIZ · Ver.20</footer>
 
 <script>
 const DEFAULT_QUESTIONS=[
- {q:"『吾輩は猫である』の作者は？",a:"夏目漱石",alts:["なつめそうせき"],c:"国語",d:3},{q:"『走れメロス』の作者は？",a:"太宰治",alts:["だざいおさむ"],c:"国語",d:2},{q:"『枕草子』の作者は？",a:"清少納言",alts:["せいしょうなごん"],c:"国語",d:2},{q:"『徒然草』の作者は？",a:"吉田兼好",alts:["よしだけんこう","兼好法師"],c:"国語",d:3},{q:"『雨ニモマケズ』を書いた詩人・童話作家は？",a:"宮沢賢治",alts:["みやざわけんじ"],c:"国語",d:2},{q:"「見上げた空は青い」の「青い」の品詞は？",a:"形容詞",alts:["けいようし"],c:"国語",d:2},{q:"「静かな湖面」の「静かな」の品詞は？",a:"形容動詞",alts:["けいようどうし"],c:"国語",d:3},{q:"自然の美しい景色を表す四字熟語で、「花・鳥・風・月」からなる言葉は？",a:"花鳥風月",alts:["かちょうふうげつ"],c:"国語",d:2},{q:"「矛盾」の由来となった故事で、どんなものでも突き通す「ほこ」と、どんなものも防ぐ「たて」を売っていたのはどこの国の人？",a:"楚",alts:["そ","楚の国"],c:"国語",d:4},{q:"「情けは人の為ならず」の「人の為」とは、もともと誰のためという意味？",a:"自分のため",alts:["自分","じぶん","じぶんのため"],c:"国語",d:4},
+ {q:"『吾輩は猫である』の作者は？",a:"夏目漱石",alts:["なつめそうせき"],c:"国語",d:3},{q:"『走れメロス』の作者は？",a:"太宰治",alts:["だざいおさむ"],c:"国語",d:2},{q:"『枕草子』の作者は？",a:"清少納言",alts:["せいしょうなごん"],c:"国語",d:2},{q:"『徒然草』の作者は？",a:"吉田兼好",alts:["よしだけんこう","兼好法師","けんこうほうし"],c:"国語",d:3},{q:"『雨ニモマケズ』を書いた詩人・童話作家は？",a:"宮沢賢治",alts:["みやざわけんじ"],c:"国語",d:2},{q:"「見上げた空は青い」の「青い」の品詞は？",a:"形容詞",alts:["けいようし"],c:"国語",d:2},{q:"「静かな湖面」の「静かな」の品詞は？",a:"形容動詞",alts:["けいようどうし"],c:"国語",d:3},{q:"自然の美しい景色を表す四字熟語で、「花・鳥・風・月」からなる言葉は？",a:"花鳥風月",alts:["かちょうふうげつ"],c:"国語",d:2},{q:"「矛盾」の由来となった故事で、どんなものでも突き通す「ほこ」と、どんなものも防ぐ「たて」を売っていたのはどこの国の人？",a:"楚",alts:["そ","楚の国"],c:"国語",d:4},{q:"「情けは人の為ならず」の「人の為」とは、もともと誰のためという意味？",a:"自分のため",alts:["自分","じぶん","じぶんのため"],c:"国語",d:4},
  {q:"日本の首都は？",a:"東京",alts:["とうきょう","東京都"],c:"地理",d:1},{q:"日本で最も高い山は？",a:"富士山",alts:["ふじさん"],c:"地理",d:1},{q:"日本で最も広い面積を持つ都道府県は？",a:"北海道",alts:["ほっかいどう"],c:"地理",d:1},{q:"日本で最も面積が小さい都道府県は？",a:"香川県",alts:["かがわけん","香川"],c:"地理",d:2},{q:"日本最長の川は？",a:"信濃川",alts:["しなのがわ"],c:"地理",d:2},{q:"日本最大の湖は？",a:"琵琶湖",alts:["びわこ"],c:"地理",d:1},{q:"北緯0度の緯線を何という？",a:"赤道",alts:["せきどう"],c:"地理",d:1},{q:"経度0度の基準となる子午線は、イギリスのどこを通る？",a:"グリニッジ",alts:["ぐりにつじ","グリニッジ天文台"],c:"地理",d:3},{q:"世界で最も面積が大きい大陸は？",a:"ユーラシア大陸",alts:["ユーラシア"],c:"地理",d:2},{q:"南半球にある大陸のうち、オーストラリア大陸を除くと、もう一つは何大陸？",a:"南極大陸",alts:["南極","なんきょく"],c:"地理",d:3},
  {q:"水の化学式は？",a:"H₂O",alts:["H2O"],c:"理科",d:1},{q:"光合成で植物が主に取り込む気体は？",a:"二酸化炭素",alts:["にさんかたんそ","CO2","CO₂"],c:"理科",d:2},{q:"地球が太陽の周りを一周するのにかかる時間は？",a:"約1年",alts:["1年","一年","約一年"],c:"理科",d:2},{q:"金属に電流が流れるとき、移動している粒は何？",a:"電子",alts:["でんし","自由電子"],c:"理科",d:3},{q:"塩酸と水酸化ナトリウム水溶液を混ぜたときにできる塩は何？",a:"塩化ナトリウム",alts:["食塩","NaCl"],c:"理科",d:2},{q:"沸騰したお湯から出てすぐに見える白い湯気の正体は、水滴それとも水蒸気？",a:"水滴",alts:["すいてき"],c:"理科",d:3},{q:"1気圧で純粋な水が凍る温度は何度？",a:"0度",alts:["0℃","0°","0","れいど"],c:"理科",d:1},{q:"植物の細胞にあり、光合成を行う器官は？",a:"葉緑体",alts:["ようりょくたい"],c:"理科",d:2},{q:"太陽系で、太陽に最も近い惑星は？",a:"水星",alts:["すいせい"],c:"理科",d:2},{q:"音は空気中と水中と真空のうち、伝わらないのはどれ？",a:"真空",alts:["しんくう"],c:"理科",d:2},
  {q:"三角形の内角の和は何度？",a:"180度",alts:["180°","180"],c:"数学",d:2},{q:"平方根を表す記号は？",a:"√",alts:["ルート","るーと"],c:"数学",d:1},{q:"二次方程式 ax²+bx+c=0 の判別式は？",a:"b²−4ac",alts:["b2-4ac","b^2-4ac"],c:"数学",d:4},{q:"円周率を表すギリシャ文字は？",a:"π",alts:["パイ","ぱい","pi"],c:"数学",d:1},{q:"直角三角形の斜辺の長さを c、他の2辺の長さを a, b とするときに成り立つ定理は？",a:"三平方の定理",alts:["ピタゴラスの定理"],c:"数学",d:2},{q:"(-3)² の計算結果は？",a:"9",alts:["+9"],c:"数学",d:2},{q:"-3² の計算結果は？",a:"-9",alts:["−9"],c:"数学",d:3},{q:"円の半径を r とするとき、円の面積を表す式は？",a:"πr²",alts:["πr^2","πr2","r²π"],c:"数学",d:2},{q:"一次関数 y = ax + b の a を何という？",a:"変化の割合",alts:["傾き"],c:"数学",d:2},{q:"平行四辺形の面積の求め方は？",a:"底辺×高さ",alts:["底辺*高さ"],c:"数学",d:1},
  {q:"英語で『図書館』を意味する単語は？",a:"library",alts:["ライブラリー"],c:"英語",d:2},{q:"英語で『りんご』を意味する単語は？",a:"apple",alts:["アップル"],c:"英語",d:1},{q:"英語で『学校』を意味する単語は？",a:"school",alts:["スクール"],c:"英語",d:1},{q:"英語で『ありがとう』を表す代表的な表現は？",a:"thank you",alts:["thanks"],c:"英語",d:1},{q:"go の過去形は？",a:"went",alts:[],c:"英語",d:2},{q:"see の過去分詞形は？",a:"seen",alts:[],c:"英語",d:3},{q:"英語で『月曜日』を意味する単語は？",a:"Monday",alts:["マンデー"],c:"英語",d:2},{q:"英語で『季節』を意味する単語は？",a:"season",alts:["シーズン"],c:"英語",d:2},{q:"英語で『重要である』を意味する形容詞の一つは？",a:"important",alts:["インポータント"],c:"英語",d:3},{q:"「私は昨日その本を読みました」を英語で言うと？（過去形 read のつづり）",a:"I read the book yesterday",alts:[],c:"英語",d:3}
 ];
-const STORAGE_Q_KEY="quick_quiz_custom_questions_v2",STORAGE_API_KEY="quick_quiz_gemini_api_key_v1",STORAGE_MODEL_KEY="quick_quiz_working_model_v1";
-const MODELS=["gemini-3.6-flash","gemini-flash-latest","gemini-3.5-flash-lite","gemini-2.5-flash"];
+const STORAGE_Q_KEY="quick_quiz_custom_questions_v2",STORAGE_API_KEY="quick_quiz_gemini_api_key_v1",STORAGE_MODEL_KEY="quick_quiz_working_model_v1",STORAGE_SOUND_KEY="quick_quiz_sound_v1";
+const MODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.5-flash-lite"];
 let QUESTIONS=[...DEFAULT_QUESTIONS],mode="solo",last="solo",deck=[],i=0,ok=0,ng=0,pScore=0,aScore=0,lv=3,locked=false,aiT=null,tick=null,typeTimer=null,canAnswer=false,judging=false;
+let qChars=[],qCharIdx=0,remSec=15,timerPaused=false,soundOn=true;
 let peer=null,conn=null,isHost=false,roomCode="",myLocked=false,oppLocked=false,roundDone=false,myNextReady=false,oppNextReady=false;
 let peerJsLoadingPromise=null,pendingDeck=null,guestConnected=false,joinRetryTimer=null,joinAttemptCount=0;
 const PEER_CONFIG={debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun2.l.google.com:19302"},{urls:"stun:stun3.l.google.com:19302"}]}};
@@ -115,9 +117,50 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 const getApiKey=()=>(safeGet(STORAGE_API_KEY)||"").trim();
 
+let audioCtx=null;
+function getAudioCtx(){
+ if(!soundOn)return null;
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!Ctx)return null;
+ if(!audioCtx)audioCtx=new Ctx();
+ if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
+ return audioCtx;
+}
+function playTone(freq,dur,type="sine",delay=0,gainVal=0.14){
+ const ctx=getAudioCtx();if(!ctx)return;
+ const now=ctx.currentTime+delay;
+ const osc=ctx.createOscillator(),g=ctx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,now);
+ g.gain.setValueAtTime(0.001,now);
+ g.gain.exponentialRampToValueAtTime(gainVal,now+0.02);
+ g.gain.exponentialRampToValueAtTime(0.001,now+dur);
+ osc.connect(g);g.connect(ctx.destination);
+ osc.start(now);osc.stop(now+dur+0.03);
+}
+function playCorrectSound(){
+ playTone(523.25,0.13,"triangle",0,0.16);
+ playTone(659.25,0.13,"triangle",0.11,0.16);
+ playTone(783.99,0.28,"triangle",0.22,0.18);
+}
+function playWrongSound(){
+ playTone(220,0.18,"sawtooth",0,0.12);
+ playTone(164.81,0.28,"sawtooth",0.15,0.12);
+}
+function playBuzzSound(){playTone(440,0.08,"sine",0,0.1)}
+function syncSoundUI(){
+ soundOn=safeGet(STORAGE_SOUND_KEY)!=="off";
+ $("soundToggle").textContent=soundOn?"効果音：ON":"効果音：OFF";
+}
+$("soundToggle").onclick=()=>{
+ soundOn=!soundOn;
+ safeSet(STORAGE_SOUND_KEY,soundOn?"on":"off");
+ syncSoundUI();
+ if(soundOn)playTone(660,0.1,"triangle",0,0.12);
+};
+
 function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
 function updateKeyUI(){
- if(getApiKey()){$("judgeBadge").textContent="AI判定：ON（高速）";$("keyMsg").textContent="APIキー保存済みです。最短モデルで数秒以内に判定します。";$("apiKeyInput").value="";$("apiKeyInput").placeholder="保存済み（変更する場合のみ新しいキーを入力）"}
+ if(getApiKey()){$("judgeBadge").textContent="AI判定：ON（ゆるめ）";$("keyMsg").textContent="APIキー保存済みです（タイムアウト9秒）。";$("apiKeyInput").value="";$("apiKeyInput").placeholder="保存済み（変更する場合のみ新しいキーを入力）"}
  else{$("judgeBadge").textContent="AI判定：未設定（標準判定）";$("keyMsg").textContent="※APIキー未設定のときは、内蔵の表記ゆれ判定で即座に動作します。";$("apiKeyInput").placeholder="Gemini APIキー（AQ... / AIza...）を入力して保存"}
 }
 $("saveKeyBtn").onclick=()=>{const v=$("apiKeyInput").value.trim();if(!v){$("keyMsg").textContent="APIキーを入力してから「保存する」を押してください。";return}safeSet(STORAGE_API_KEY,v);safeDel(STORAGE_MODEL_KEY);updateKeyUI()};
@@ -141,7 +184,7 @@ function quickJudge(uIn,qObj){
 }
 function firstOk(ps){return new Promise((res,rej)=>{let errs=[],p=ps.length;if(!p)return rej(new Error("モデル未指定"));ps.forEach((x,idx)=>Promise.resolve(x).then(res,e=>{errs[idx]=e;if(--p===0)rej(errs[0]||new Error("通信エラー"))}))})}
 async function callModel(m,key,prompt,sig){
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",signal:sig,headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:50,responseMimeType:"application/json",thinkingConfig:{thinkingBudget:0}}})});
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",signal:sig,headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:80,responseMimeType:"application/json",thinkingConfig:{thinkingBudget:0}}})});
  if(!r.ok) throw new Error(`HTTP ${r.status}`);
  const j=await r.json(),txt=j?.candidates?.[0]?.content?.parts?.[0]?.text||"";
  return {modelName:m,parsed:JSON.parse(txt)};
@@ -149,14 +192,28 @@ async function callModel(m,key,prompt,sig){
 async function judgeAnswer(uIn,qObj){
  const qk=quickJudge(uIn,qObj);if(qk.correct) return qk;
  const key=getApiKey();if(!key) return qk;
- const prompt=`クイズ採点。表記ゆれ・ひらがな・単位省略・同義表現はゆるめに正解にする。\n問:${qObj.q}\n正:${qObj.a}\n答:${uIn}\nJSONのみ:{"correct":true/false,"reason":"15字以内"}`;
- const cached=safeGet(STORAGE_MODEL_KEY),targets=cached?[cached]:MODELS.slice(0,2),ac=new AbortController();
- const limit=new Promise((_,rej)=>setTimeout(()=>{ac.abort();rej(new Error("3.5秒タイムアウト"))},3500));
+ const prompt=`クイズの正誤判定。別名・通称・表記ゆれ・ひらがな・単位省略はゆるめに正解(true)とする。\n問題:${qObj.q}\n模範解答:${qObj.a}\n別解:${(qObj.alts||[]).join("、")}\n解答:${uIn}\nJSONのみで返答:{"correct":trueまたはfalse,"reason":"15字以内"}`;
+ const cached=safeGet(STORAGE_MODEL_KEY),targets=cached?[cached]:MODELS,ac=new AbortController();
+ const limit=new Promise((_,rej)=>setTimeout(()=>{ac.abort();rej(new Error("9秒タイムアウト"))},9000));
  try{const {modelName,parsed}=await Promise.race([firstOk(targets.map(m=>callModel(m,key,prompt,ac.signal))),limit]);ac.abort();safeSet(STORAGE_MODEL_KEY,modelName);return{correct:Boolean(parsed.correct),reason:String(parsed.reason||"")}}
  catch(e){ac.abort();if(cached)safeDel(STORAGE_MODEL_KEY);return{correct:qk.correct,reason:`標準判定（${e?.message||"通信エラー"}）`}}
 }
 
-function refreshCat(){let cs=[...new Set(QUESTIONS.map(q=>q.c))];$("cat").innerHTML='<option value="all">すべて</option>'+cs.map(c=>`<option>${c}</option>`).join("");$("count").textContent=`登録問題：${QUESTIONS.length}問`}
+function getFilteredQuestions(){
+ const c=$("cat").value,d=$("qdiff").value;
+ return QUESTIONS.filter(q=>(c==="all"||q.c===c)&&(d==="all"||Number(q.d)===Number(d)));
+}
+function refreshCat(){
+ const cs=[...new Set(QUESTIONS.map(q=>q.c))];
+ const prevCat=$("cat").value;
+ $("cat").innerHTML='<option value="all">すべて</option>'+cs.map(c=>`<option>${esc(c)}</option>`).join("");
+ if([...$("cat").options].some(o=>o.value===prevCat))$("cat").value=prevCat;
+ const avail=getFilteredQuestions().length;
+ $("count").textContent=`登録問題：全${QUESTIONS.length}問（現在の条件に合う問題：${avail}問）`;
+}
+$("cat").onchange=refreshCat;
+$("qdiff").onchange=refreshCat;
+
 function loadSavedQ(){try{const s=safeGet(STORAGE_Q_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length){QUESTIONS=p;$("excelMsg").textContent=`保存済みの問題データ（${QUESTIONS.length}問）を読み込みました。`}}}catch(_){}refreshCat()}
 
 async function readXlsx(buf){
@@ -203,9 +260,22 @@ $("excelFile").onchange=async e=>{
 $("resetExcelBtn").onclick=()=>{QUESTIONS=[...DEFAULT_QUESTIONS];safeDel(STORAGE_Q_KEY);refreshCat();$("excelMsg").textContent="初期の50問に戻しました。"};
 
 function clearTimers(){clearTimeout(aiT);clearInterval(tick);clearInterval(typeTimer)}
-function startType(t){clearInterval(typeTimer);const cs=[...t];let idx=0;$("question").textContent="";typeTimer=setInterval(()=>{if(idx<cs.length)$("question").textContent+=cs[idx++];else clearInterval(typeTimer)},115)}
+function startType(t){
+ clearInterval(typeTimer);
+ qChars=[...t];qCharIdx=0;
+ $("question").textContent="";
+ resumeType();
+}
+function resumeType(){
+ clearInterval(typeTimer);
+ if(qCharIdx>=qChars.length){$("question").textContent=qChars.join("");return}
+ typeTimer=setInterval(()=>{
+  if(qCharIdx<qChars.length){$("question").textContent+=qChars[qCharIdx++]}
+  else clearInterval(typeTimer);
+ },115);
+}
 const pauseType=()=>clearInterval(typeTimer);
-function fullQ(){clearInterval(typeTimer);if(deck[i])$("question").textContent=deck[i].q}
+function fullQ(){clearInterval(typeTimer);qCharIdx=qChars.length;if(deck[i])$("question").textContent=deck[i].q}
 
 function clearJoinRetry(){if(joinRetryTimer){clearTimeout(joinRetryTimer);joinRetryTimer=null}}
 function ensurePeer(){
@@ -219,7 +289,7 @@ function ensurePeer(){
 function closePeer(){clearJoinRetry();try{if(conn)conn.close()}catch(_){}try{if(peer)peer.destroy()}catch(_){}conn=peer=null;isHost=false;roomCode="";pendingDeck=null;guestConnected=false;joinAttemptCount=0}
 function sendNet(o){if(conn&&conn.open){try{conn.send(o)}catch(_){}}}
 function makeCode(){const ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let k=0;k<4;k++)s+=ch[Math.floor(Math.random()*ch.length)];return s}
-const toPid=c=>"qq19-"+String(c||"").trim().toUpperCase();
+const toPid=c=>"qq20-"+String(c||"").trim().toUpperCase();
 
 function renderHost(txt){
  $("hostStatus").innerHTML=esc(txt)+` <button type="button" id="startOnlineNowBtn" style="padding:6px 12px;font-size:12px" ${guestConnected?"":"disabled"}>${guestConnected?"対戦を開始":"相手参加待ち…"}</button>`;
@@ -249,8 +319,8 @@ function tryGuest(code){
  },4000);
 }
 $("createRoomBtn").onclick=async()=>{
- const c=$("cat").value,nd=shuffle(QUESTIONS.filter(q=>c==="all"||q.c===c)).slice(0,+$("round").value);
- if(!nd.length){alert("このカテゴリーには問題がありません。");return}
+ const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);
+ if(!nd.length){alert("この条件に合う問題がありません。カテゴリーや難易度を変更してください。");return}
  closePeer();isHost=true;pendingDeck=nd;roomCode=makeCode();$("hostCodeArea").classList.remove("hidden");$("roomCodeDisplay").textContent=roomCode;guestConnected=false;renderHost("通信サーバーへ接続中…");
  try{
   const P=await ensurePeer();if(!isHost)return;
@@ -266,7 +336,7 @@ $("joinRoomBtn").onclick=async()=>{
  const code=$("joinCodeInput").value.trim().toUpperCase();if(!code){$("joinStatus").textContent="合言葉を入力してください。";return}
  closePeer();isHost=false;roomCode=code;joinAttemptCount=0;$("joinStatus").textContent=`合言葉「${code}」の部屋へ接続中…`;
  try{
-  const P=await ensurePeer();if(isHost)return;
+  const P=await ensurePeer();if(!isHost)return;
   peer=new P(undefined,PEER_CONFIG);
   peer.on("open",()=>{if(!isHost)tryGuest(code)});
   peer.on("disconnected",()=>{if(!isHost&&peer&&!peer.destroyed)try{peer.reconnect()}catch(_){}});
@@ -278,27 +348,53 @@ function handleNet(m){
  if(m.type==="welcome"&&!isHost){$("joinStatus").textContent=`合言葉「${roomCode}」で接続完了！ホストが開始するのを待っています…`;return}
  if(m.type==="guest_ready"&&isHost){setHostReady(true,`相手と接続完了（合言葉: ${roomCode}）`);return}
  if(m.type==="init"){deck=m.deck;mode=last="online";i=ok=ng=pScore=aScore=0;begin();return}
- if(m.type==="buzz"){if(roundDone||locked)return;locked=true;pauseType();$("buzz").disabled=true;$("status").textContent="相手が先に解答ボタンを押した！回答中…";return}
- if(m.type==="wrong"){oppLocked=true;if(myLocked||roundDone){roundDone=true;clearTimers();fullQ();$("buzz").disabled=true;$("status").textContent=`2人とも不正解！正解は「${deck[i].a}」`;finishQ()}else{locked=false;$("buzz").disabled=false;$("status").textContent="相手は不正解！あなたが「解答する」を押せます！"}return}
- if(m.type==="correct"){if(roundDone)return;roundDone=true;locked=true;clearTimers();aScore+=100;$("as").textContent=`相手：${aScore} pt`;$("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();$("status").innerHTML=`相手が正解！ +100 pt（正解：${deck[i].a}）`+(m.reason?`<div class="reason">判定メモ：${m.reason}</div>`:"");finishQ();return}
+ if(m.type==="buzz"){
+  if(roundDone||locked)return;
+  locked=true;timerPaused=true;pauseType();
+  $("buzz").disabled=true;$("status").textContent="相手が先に解答ボタンを押した！回答中…";
+  return;
+ }
+ if(m.type==="wrong"){
+  oppLocked=true;
+  playWrongSound();
+  if(myLocked||roundDone){
+   roundDone=true;clearTimers();fullQ();$("buzz").disabled=true;
+   $("status").textContent=`2人とも不正解！正解は「${deck[i].a}」`;finishQ();
+  }else{
+   locked=false;timerPaused=false;
+   if(remSec<5)remSec=5;
+   resumeType();
+   $("buzz").disabled=false;
+   $("status").textContent="相手は不正解！問題文が再開しました。あなたが「解答する」を押せます！";
+  }
+  return;
+ }
+ if(m.type==="correct"){
+  if(roundDone)return;
+  roundDone=true;locked=true;clearTimers();
+  playCorrectSound();
+  aScore+=100;$("as").textContent=`相手：${aScore} pt`;$("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();
+  $("status").innerHTML=`相手が正解！ +100 pt（正解：${deck[i].a}）`+(m.reason?`<div class="reason">判定メモ：${m.reason}</div>`:"");finishQ();return;
+ }
  if(m.type==="next_ready"){oppNextReady=true;if(myNextReady)proceedNextOnline();else $("next").textContent="次の問題へ（相手待機済み）→";return}
- if(m.type==="rematch"&&isHost){const c=$("cat").value;deck=shuffle(QUESTIONS.filter(q=>c==="all"||q.c===c)).slice(0,+$("round").value);i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}
+ if(m.type==="rematch"&&isHost){const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);if(!nd.length)return;deck=nd;i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}
 }
 function proceedNextOnline(){if(i<deck.length-1){i++;loadQ()}else finish()}
 
 function selectMode(m){
  if(m==="online"){$("hostStatus").textContent="未作成";$("hostCodeArea").classList.add("hidden");$("joinStatus").textContent="";screen("online");return}
- mode=last=m;const c=$("cat").value;deck=shuffle(QUESTIONS.filter(q=>c==="all"||q.c===c)).slice(0,+$("round").value);
- if(!deck.length){alert("このカテゴリーには問題がありません。");return}
+ mode=last=m;deck=shuffle(getFilteredQuestions()).slice(0,+$("round").value);
+ if(!deck.length){alert("この条件に合う問題がありません。カテゴリーや難易度を変更してください。");return}
  i=ok=ng=pScore=aScore=0;lv=+$("level").value;
  $("introTitle").textContent=m==="solo"?"ソロモード":"VS AI";
  $("introLead").textContent=m==="solo"?"自分のペースで記述式の問題に回答します。":"問題文が1文字ずつ表示されます。わかった時点で「解答する」を押してください。";
- $("rules").innerHTML=m==="solo"?"<li>問題文を読み、答えを入力します。</li><li>表記ゆれや言い換えはAIがゆるめに判定します。</li><li>全問終了後に正答数を表示します。</li>":`<li>問題文が1文字ずつ表示されます。</li><li>答えがわかったら「解答する」ボタンを押して記述します。</li><li>AIが先に押して正解したら、その問題は終了です。</li><li>AIが不正解なら、あなたに回答権が移ります。</li><li>AI Lv.${lv}：回答まで ${[[8,12],[6,10],[4,8],[2,6],[1,4]][lv-1].join("〜")}秒</li>`;
- $("introInfo").textContent=`${deck.length}問 · ${$("cat").selectedOptions[0].textContent}`;screen("intro");
+ $("rules").innerHTML=m==="solo"?"<li>問題文を読み、答えを入力します。</li><li>表記ゆれや言い換えはAIがゆるめに判定します。</li><li>全問終了後に正答数を表示します。</li>":`<li>問題文が1文字ずつ表示されます。</li><li>「解答する」を押すとタイマーと文字送りが一時停止し、不正解の場合は再開します。</li><li>AIが先に押して正解したら、その問題は終了です。</li><li>AIが不正解なら、あなたに回答権が移ります。</li><li>AI Lv.${lv}：回答まで ${[[8,12],[6,10],[4,8],[2,6],[1,4]][lv-1].join("〜")}秒</li>`;
+ $("introInfo").textContent=`${deck.length}問 · ${$("cat").selectedOptions[0].textContent} · ${$("qdiff").selectedOptions[0].textContent}`;screen("intro");
 }
 function begin(){screen("game");$("modeTag").textContent=mode==="solo"?"ソロ":mode==="online"?`オンライン (${roomCode})`:"VS AI";loadQ()}
 function loadQ(){
- clearTimers();locked=canAnswer=judging=myLocked=oppLocked=roundDone=myNextReady=oppNextReady=false;
+ clearTimers();locked=canAnswer=judging=myLocked=oppLocked=roundDone=myNextReady=oppNextReady=timerPaused=false;
+ remSec=15;
  const q=deck[i],opp=mode==="online"?"相手":"AI";
  $("progress").textContent=`${i+1} / ${deck.length}`;$("qnum").textContent=String(i+1).padStart(2,"0");$("bar").style.width=`${i/deck.length*100}%`;
  $("category").textContent=q.c;$("difficulty").textContent=`問題難易度 ${q.d}/5`;$("status").innerHTML="";
@@ -306,7 +402,7 @@ function loadQ(){
  $("scoreText").textContent=mode==="solo"?`正解 ${ok} / ${i}`:`あなた ${pScore} pt · ${opp} ${aScore} pt`;
  $("solo").classList.toggle("hidden",mode!=="solo");$("versus").classList.toggle("hidden",mode==="solo");
  $("soloInput").value="";$("soloInput").disabled=$("soloSend").disabled=false;$("vinput").value="";$("vanswer").classList.add("hidden");
- if(mode==="solo"){$("question").textContent=q.q;$("soloInput").focus()}
+ if(mode==="solo"){qChars=[...q.q];$("question").textContent=q.q;$("soloInput").focus()}
  else{$("ps").textContent=`あなた：${pScore} pt`;$("as").textContent=`${opp}：${aScore} pt`;$("aiName").textContent=mode==="online"?"友達と対戦中":`AI Lv.${lv}`;$("buzz").disabled=false;$("clock").textContent="15.0";startType(q.q);race()}
 }
 function renderVerdict(isOk,q,reason){const main=isOk?`正解！（模範解答：${q.a}）`:`不正解。正解は「${q.a}」`;$("status").innerHTML=reason?`${main}<div class="reason">判定メモ：${reason}</div>`:main}
@@ -315,35 +411,106 @@ async function soloAnswer(){
  if(locked||judging)return;const v=$("soloInput").value.trim();if(!v){$("status").textContent="答えを入力してください。";return}
  locked=judging=true;$("soloInput").disabled=$("soloSend").disabled=true;$("status").textContent="AIが判定中…";
  const q=deck[i],res=await judgeAnswer(v,q);judging=false;
- if(res.correct){ok++;renderVerdict(true,q,res.reason)}else{ng++;renderVerdict(false,q,res.reason)}
+ if(res.correct){ok++;playCorrectSound();renderVerdict(true,q,res.reason)}else{ng++;playWrongSound();renderVerdict(false,q,res.reason)}
  $("scoreText").textContent=`正解 ${ok} / ${i+1}`;$("next").classList.remove("hidden");
 }
-function race(){
- window._graceStart=null;const end=Date.now()+15000;
- tick=setInterval(()=>{
-  const t=Math.max(0,(end-Date.now())/1000);$("clock").textContent=t.toFixed(1);
-  if(t<=0&&!roundDone&&!canAnswer&&!judging){if(!window._graceStart)window._graceStart=Date.now();if(Date.now()-window._graceStart>=2500){window._graceStart=null;clearTimers();roundDone=locked=true;canAnswer=false;$("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();$("status").textContent=`時間切れ！正解は「${deck[i].a}」`;finishQ()}}
- },60);
- if(mode==="online")return;
+
+function scheduleAiBuzz(){
+ clearTimeout(aiT);
+ if(mode!=="ai"||locked||roundDone)return;
  const r=[[8,12],[6,10],[4,8],[2,6],[1,4]][lv-1],wait=(r[0]+Math.random()*(r[1]-r[0]))*1000;
  aiT=setTimeout(()=>{
-  if(locked||roundDone)return;locked=true;clearInterval(tick);clearInterval(typeTimer);$("buzz").disabled=true;$("status").textContent="AIが先に解答権を取った！回答中…";
-  setTimeout(()=>{if(roundDone)return;if(Math.random()<.72){roundDone=true;aScore+=100;fullQ();$("status").textContent=`AIが正解！ +100 pt（正解：${deck[i].a}）`;$("as").textContent=`AI：${aScore} pt`;finishQ()}else{$("status").textContent="AIは不正解。あなたに回答権！";answerField()}},600);
+  if(locked||roundDone||timerPaused||judging||canAnswer)return;
+  locked=true;timerPaused=true;pauseType();$("buzz").disabled=true;playBuzzSound();
+  $("status").textContent="AIが先に解答権を取った！回答中…";
+  setTimeout(()=>{
+   if(roundDone)return;
+   if(Math.random()<.72){
+    roundDone=true;clearTimers();aScore+=100;playCorrectSound();fullQ();
+    $("status").textContent=`AIが正解！ +100 pt（正解：${deck[i].a}）`;$("as").textContent=`AI：${aScore} pt`;finishQ();
+   }else{
+    playWrongSound();
+    timerPaused=false;
+    if(remSec<5)remSec=5;
+    resumeType();
+    $("buzz").disabled=false;
+    $("status").textContent="AIは不正解！問題文が再開しました。あなたに回答権！";
+    answerField();
+   }
+  },600);
  },wait);
 }
-function buzz(){if(locked||roundDone||myLocked)return;locked=true;if(mode==="online"){pauseType();sendNet({type:"buzz"})}else clearTimers();$("buzz").disabled=true;$("status").textContent="回答権を獲得！答えを入力してください。";answerField()}
+
+function race(){
+ window._graceStart=null;let lastTick=Date.now();
+ tick=setInterval(()=>{
+  const now=Date.now(),dt=(now-lastTick)/1000;lastTick=now;
+  if(!timerPaused&&!judging&&!roundDone){
+   remSec=Math.max(0,remSec-dt);
+  }
+  $("clock").textContent=remSec.toFixed(1);
+  if(remSec<=0&&!roundDone&&!canAnswer&&!judging&&!timerPaused){
+   if(!window._graceStart)window._graceStart=now;
+   if(now-window._graceStart>=2000){
+    window._graceStart=null;clearTimers();roundDone=locked=true;canAnswer=false;
+    $("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();playWrongSound();
+    $("status").textContent=`時間切れ！正解は「${deck[i].a}」`;finishQ();
+   }
+  }else{
+   window._graceStart=null;
+  }
+ },60);
+ scheduleAiBuzz();
+}
+function buzz(){
+ if(locked||roundDone||myLocked)return;
+ locked=true;timerPaused=true;pauseType();clearTimeout(aiT);
+ playBuzzSound();
+ if(mode==="online")sendNet({type:"buzz"});
+ $("buzz").disabled=true;
+ $("status").textContent="タイマー停止中・回答権を獲得！答えを入力してください。";
+ answerField();
+}
 function answerField(){canAnswer=true;$("vanswer").classList.remove("hidden");$("vinput").value="";$("vinput").focus()}
+
 async function versusAnswer(){
  if(!canAnswer||judging||roundDone)return;const v=$("vinput").value.trim();if(!v){$("status").textContent="答えを入力してください。";return}
  canAnswer=false;judging=true;$("vanswer").classList.add("hidden");$("status").textContent="AIが判定中…";
  const q=deck[i],res=await judgeAnswer(v,q);judging=false;if(roundDone)return;
  if(mode==="online"){
-  if(res.correct){roundDone=true;clearTimers();pScore+=100;$("ps").textContent=`あなた：${pScore} pt`;fullQ();const m=`正解！ +100 pt（模範解答：${q.a}）`;$("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${res.reason}</div>`:m;sendNet({type:"correct",reason:res.reason});finishQ()}
-  else{myLocked=true;$("buzz").disabled=true;sendNet({type:"wrong"});if(oppLocked){roundDone=true;clearTimers();fullQ();$("status").innerHTML=`不正解！2人とも不正解のため正解は「${q.a}」`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");finishQ()}else{locked=false;$("status").innerHTML=`不正解！この問題はもう回答できません。相手の回答を待っています…`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"")}}
+  if(res.correct){
+   roundDone=true;clearTimers();pScore+=100;$("ps").textContent=`あなた：${pScore} pt`;fullQ();playCorrectSound();
+   const m=`正解！ +100 pt（模範解答：${q.a}）`;
+   $("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${res.reason}</div>`:m;sendNet({type:"correct",reason:res.reason});finishQ();
+  }else{
+   myLocked=true;$("buzz").disabled=true;playWrongSound();sendNet({type:"wrong"});
+   if(oppLocked){
+    roundDone=true;clearTimers();fullQ();
+    $("status").innerHTML=`不正解！2人とも不正解のため正解は「${q.a}」`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");finishQ();
+   }else{
+    locked=false;timerPaused=false;
+    if(remSec<5)remSec=5;
+    resumeType();
+    $("status").innerHTML=`不正解！問題文が再開しました（相手の回答を待っています…）`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");
+   }
+  }
   return;
  }
- fullQ();if(res.correct){pScore+=100;const m=`正解！ +100 pt（模範解答：${q.a}）`;$("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${m}</div>`:m}else renderVerdict(false,q,res.reason);
- $("ps").textContent=`あなた：${pScore} pt`;finishQ();
+ if(res.correct){
+  roundDone=true;clearTimers();pScore+=100;fullQ();playCorrectSound();
+  const m=`正解！ +100 pt（模範解答：${q.a}）`;
+  $("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${res.reason}</div>`:m;
+  $("ps").textContent=`あなた：${pScore} pt`;finishQ();
+ }else{
+  playWrongSound();
+  renderVerdict(false,q,res.reason);
+  $("ps").textContent=`あなた：${pScore} pt`;
+  locked=false;timerPaused=false;
+  if(remSec<5)remSec=5;
+  resumeType();
+  $("buzz").disabled=false;
+  scheduleAiBuzz();
+ }
 }
 function finishQ(){const opp=mode==="online"?"相手":"AI";$("scoreText").textContent=`あなた ${pScore} pt · ${opp} ${aScore} pt`;$("next").classList.remove("hidden")}
 function nextQ(){if(mode==="online"){if(myNextReady)return;myNextReady=true;$("next").disabled=true;$("next").textContent="相手の準備待ち…";sendNet({type:"next_ready"});if(oppNextReady)proceedNextOnline();return}if(i<deck.length-1){i++;loadQ()}else finish()}
@@ -353,6 +520,6 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>selectMode(b.d
 $("introBack").onclick=()=>screen("home");$("start").onclick=begin;$("soloSend").onclick=soloAnswer;$("soloInput").onkeydown=e=>{if(e.key==="Enter")soloAnswer()};
 $("buzz").onclick=buzz;$("vsend").onclick=versusAnswer;$("vinput").onkeydown=e=>{if(e.key==="Enter")versusAnswer()};$("next").onclick=nextQ;
 $("quit").onclick=()=>{clearTimers();if(mode==="online")closePeer();screen("home")};$("onlineBack").onclick=()=>{closePeer();screen("home")};$("homeBtn").onclick=()=>{if(mode==="online")closePeer();screen("home")};
-$("retry").onclick=()=>{if(mode==="online"){if(isHost){const c=$("cat").value;deck=shuffle(QUESTIONS.filter(q=>c==="all"||q.c===c)).slice(0,+$("round").value);i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}else{sendNet({type:"rematch"});$("resultDetail").textContent="ホストの再戦開始を待っています…"}return}selectMode(last)};
-updateKeyUI();loadSavedQ();
+$("retry").onclick=()=>{if(mode==="online"){if(isHost){const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);if(!nd.length)return;deck=nd;i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}else{sendNet({type:"rematch"});$("resultDetail").textContent="ホストの再戦開始を待っています…"}return}selectMode(last)};
+syncSoundUI();updateKeyUI();loadSavedQ();
 </script></body></html>
