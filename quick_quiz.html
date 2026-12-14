@@ -91,7 +91,7 @@
  <div id="status" class="status" aria-live="polite"></div><div class="row"><span id="scoreText" class="muted"></span><button id="next" class="hidden">次の問題 →</button></div></div></section>
 
 <section id="result" class="screen"><div class="panel result"><div class="eyebrow">MATCH RESULT</div><h2 id="resultTitle"></h2><div class="big" id="resultScore"></div><p id="resultDetail" class="muted"></p><button id="retry">もう一度</button> <button class="sub" id="homeBtn">メニューへ</button></div></section>
-</main><footer>QUICK QUIZ · Ver.22</footer>
+</main><footer>QUICK QUIZ · Ver.23</footer>
 
 <script>
 const DEFAULT_QUESTIONS=[
@@ -186,6 +186,19 @@ function quickJudge(uIn,qObj){
  return {correct:false,reason:""};
 }
 function firstOk(ps){return new Promise((res,rej)=>{let errs=[],p=ps.length;if(!p)return rej(new Error("モデル未指定"));ps.forEach((x,idx)=>Promise.resolve(x).then(res,e=>{errs[idx]=e;if(--p===0)rej(errs[0]||new Error("通信エラー"))}))})}
+async function listAvailableModels(key,sig){
+ const isAq=String(key||"").startsWith("AQ.");
+ const url=isAq
+  ?"https://generativelanguage.googleapis.com/v1beta/models"
+  :`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+ const headers=isAq?{"x-goog-api-key":key}:{};
+ const r=await fetch(url,{method:"GET",signal:sig,headers});
+ if(!r.ok) throw new Error(`Models HTTP ${r.status}`);
+ const j=await r.json();
+ const names=(j?.models||[]).map(x=>String(x.name||"").replace(/^models\//,"")).filter(Boolean);
+ const preferred=names.filter(n=>n.includes("flash")&&!n.includes("image")&&!n.includes("audio")&&!n.includes("tts")&&!n.includes("embedding"));
+ return [...new Set([...preferred,...names])];
+}
 async function callModel(m,key,prompt,sig){
  const bodyObj={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:120,responseMimeType:"application/json"}};
  const isAq=String(key||"").startsWith("AQ.");
@@ -205,11 +218,14 @@ async function judgeAnswer(uIn,qObj){
  const qk=quickJudge(uIn,qObj);if(qk.correct) return qk;
  const key=getApiKey();if(!key) return qk;
  const prompt=`クイズの正誤判定。カタカナ・ひらがな・漢字・英字の大文字小文字・別名・通称・表記ゆれはゆるめに正解(true)とする。\n問題:${qObj.q}\n模範解答:${qObj.a}\n別解:${(qObj.alts||[]).join("、")}\n解答:${uIn}\nJSONのみで返答:{"correct":trueまたはfalse,"reason":"15字以内"}`;
- const cached=safeGet(STORAGE_MODEL_KEY);
- const targets=cached?[cached,...MODELS.filter(x=>x!==cached)]:MODELS;
  const ac=new AbortController();
  const timer=setTimeout(()=>ac.abort(),9000);
  try{
+  let dynamicModels=[];
+  try{dynamicModels=await listAvailableModels(key,ac.signal)}catch(_){}
+  const cached=safeGet(STORAGE_MODEL_KEY);
+  const baseList=[...dynamicModels,...MODELS];
+  const targets=cached?[cached,...baseList.filter(x=>x!==cached)]:[...new Set(baseList)];
   let lastErr=null;
   for(const m of targets){
    try{
@@ -525,6 +541,7 @@ async function versusAnswer(){
     locked=false;timerPaused=false;
     if(remSec<5)remSec=5;
     resumeType();
+    $("buzz").disabled=false;
     $("status").innerHTML=`不正解！問題文が再開しました（相手の回答を待っています…）`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");
    }
   }
