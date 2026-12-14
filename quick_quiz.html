@@ -91,7 +91,7 @@
  <div id="status" class="status" aria-live="polite"></div><div class="row"><span id="scoreText" class="muted"></span><button id="next" class="hidden">次の問題 →</button></div></div></section>
 
 <section id="result" class="screen"><div class="panel result"><div class="eyebrow">MATCH RESULT</div><h2 id="resultTitle"></h2><div class="big" id="resultScore"></div><p id="resultDetail" class="muted"></p><button id="retry">もう一度</button> <button class="sub" id="homeBtn">メニューへ</button></div></section>
-</main><footer>QUICK QUIZ · Ver.20</footer>
+</main><footer>QUICK QUIZ · Ver.22</footer>
 
 <script>
 const DEFAULT_QUESTIONS=[
@@ -102,7 +102,24 @@ const DEFAULT_QUESTIONS=[
  {q:"英語で『図書館』を意味する単語は？",a:"library",alts:["ライブラリー"],c:"英語",d:2},{q:"英語で『りんご』を意味する単語は？",a:"apple",alts:["アップル"],c:"英語",d:1},{q:"英語で『学校』を意味する単語は？",a:"school",alts:["スクール"],c:"英語",d:1},{q:"英語で『ありがとう』を表す代表的な表現は？",a:"thank you",alts:["thanks"],c:"英語",d:1},{q:"go の過去形は？",a:"went",alts:[],c:"英語",d:2},{q:"see の過去分詞形は？",a:"seen",alts:[],c:"英語",d:3},{q:"英語で『月曜日』を意味する単語は？",a:"Monday",alts:["マンデー"],c:"英語",d:2},{q:"英語で『季節』を意味する単語は？",a:"season",alts:["シーズン"],c:"英語",d:2},{q:"英語で『重要である』を意味する形容詞の一つは？",a:"important",alts:["インポータント"],c:"英語",d:3},{q:"「私は昨日その本を読みました」を英語で言うと？（過去形 read のつづり）",a:"I read the book yesterday",alts:[],c:"英語",d:3}
 ];
 const STORAGE_Q_KEY="quick_quiz_custom_questions_v2",STORAGE_API_KEY="quick_quiz_gemini_api_key_v1",STORAGE_MODEL_KEY="quick_quiz_working_model_v1",STORAGE_SOUND_KEY="quick_quiz_sound_v1";
-const MODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.5-flash-lite"];
+const FALLBACK_MODELS=["gemini-2.5-flash","gemini-flash-latest","gemini-2.5-flash-lite","gemini-3.1-flash-lite"];
+let discoveredModelsCache=null;
+async function listAvailableModels(key,sig){
+ if(Array.isArray(discoveredModelsCache)&&discoveredModelsCache.length)return discoveredModelsCache;
+ const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`,{method:"GET",signal:sig});
+ if(!r.ok)throw new Error(`HTTP ${r.status}`);
+ const j=await r.json();
+ const list=(j?.models||[])
+  .filter(m=>Array.isArray(m.supportedGenerationMethods)&&m.supportedGenerationMethods.includes("generateContent"))
+  .map(m=>String(m.name||"").replace(/^models\//,""))
+  .filter(Boolean);
+ const flashFirst=[
+  ...list.filter(n=>/flash/i.test(n)&&!/image|tts|audio|live|embedding|veo/i.test(n)),
+  ...list.filter(n=>!/flash|image|tts|audio|live|embedding|veo/i.test(n))
+ ];
+ if(flashFirst.length){discoveredModelsCache=flashFirst;return flashFirst}
+ return FALLBACK_MODELS;
+}
 let QUESTIONS=[...DEFAULT_QUESTIONS],mode="solo",last="solo",deck=[],i=0,ok=0,ng=0,pScore=0,aScore=0,lv=3,locked=false,aiT=null,tick=null,typeTimer=null,canAnswer=false,judging=false;
 let qChars=[],qCharIdx=0,remSec=15,timerPaused=false,soundOn=true;
 let peer=null,conn=null,isHost=false,roomCode="",myLocked=false,oppLocked=false,roundDone=false,myNextReady=false,oppNextReady=false;
@@ -160,366 +177,14 @@ $("soundToggle").onclick=()=>{
 
 function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
 function updateKeyUI(){
- if(getApiKey()){$("judgeBadge").textContent="AI判定：ON（ゆるめ）";$("keyMsg").textContent="APIキー保存済みです（タイムアウト9秒）。";$("apiKeyInput").value="";$("apiKeyInput").placeholder="保存済み（変更する場合のみ新しいキーを入力）"}
+ if(getApiKey()){$("judgeBadge").textContent="AI判定：ON（ゆるめ）";$("keyMsg").textContent="APIキー保存済みです（高速判定4.5秒）。";$("apiKeyInput").value="";$("apiKeyInput").placeholder="保存済み（変更する場合のみ新しいキーを入力）"}
  else{$("judgeBadge").textContent="AI判定：未設定（標準判定）";$("keyMsg").textContent="※APIキー未設定のときは、内蔵の表記ゆれ判定で即座に動作します。";$("apiKeyInput").placeholder="Gemini APIキー（AQ... / AIza...）を入力して保存"}
 }
-$("saveKeyBtn").onclick=()=>{const v=$("apiKeyInput").value.trim();if(!v){$("keyMsg").textContent="APIキーを入力してから「保存する」を押してください。";return}safeSet(STORAGE_API_KEY,v);safeDel(STORAGE_MODEL_KEY);updateKeyUI()};
-$("clearKeyBtn").onclick=()=>{safeDel(STORAGE_API_KEY);safeDel(STORAGE_MODEL_KEY);updateKeyUI()};
+$("saveKeyBtn").onclick=()=>{const v=$("apiKeyInput").value.trim();if(!v){$("keyMsg").textContent="APIキーを入力してから「保存する」を押してください。";return}safeSet(STORAGE_API_KEY,v);safeDel(STORAGE_MODEL_KEY);discoveredModelsCache=null;updateKeyUI()};
+$("clearKeyBtn").onclick=()=>{safeDel(STORAGE_API_KEY);safeDel(STORAGE_MODEL_KEY);discoveredModelsCache=null;updateKeyUI()};
 
 function norm(str){
  const sup={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁺":"+","⁻":"-","⁼":"=","⁽":"(","⁾":")"},sub={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","₊":"+","₋":"-","₌":"=","₍":"(","₎":")"};
  let s=String(str).normalize("NFKC").toLowerCase().trim();
  for(const [k,v] of Object.entries(sup)) s=s.split(k).join(v);
  for(const [k,v] of Object.entries(sub)) s=s.split(k).join(v);
- return s.replace(/\^/g,"").replace(/[−‐‑‒–—―ー−]/g,"-").replace(/[×✕✖＊*]/g,"*").replace(/[÷／]/g,"/").replace(/[°º℃度]/g,"").replace(/√|ルート|るーと/g,"√").replace(/[、。.,!！?？「」『』（）()［］\[\]{}]/g,"").replace(/\s+/g,"");
-}
-const hira=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
-function quickJudge(uIn,qObj){
- const cands=[qObj.a,...(qObj.alts||[])],ru=String(uIn).normalize("NFKC").toLowerCase().trim(),nu=norm(uIn);
- if(!nu||nu==="-"||nu==="+") return {correct:false,reason:""};
- if(cands.some(a=>{const ra=String(a).normalize("NFKC").toLowerCase().trim(),na=norm(a);return ru===ra||nu===na})) return {correct:true,reason:"正解と一致"};
- const hu=hira(nu);
- for(const ans of cands){const ha=hira(norm(ans));if(!ha)continue;if(hu===ha)return{correct:true,reason:"表記ゆれ一致"};if(ha.length>=2&&hu.length>=2&&(ha.includes(hu)||hu.includes(ha))&&Math.abs(ha.length-hu.length)<=3)return{correct:true,reason:"許容範囲で一致"}}
- return {correct:false,reason:""};
-}
-function firstOk(ps){return new Promise((res,rej)=>{let errs=[],p=ps.length;if(!p)return rej(new Error("モデル未指定"));ps.forEach((x,idx)=>Promise.resolve(x).then(res,e=>{errs[idx]=e;if(--p===0)rej(errs[0]||new Error("通信エラー"))}))})}
-async function callModel(m,key,prompt,sig){
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",signal:sig,headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:80,responseMimeType:"application/json",thinkingConfig:{thinkingBudget:0}}})});
- if(!r.ok) throw new Error(`HTTP ${r.status}`);
- const j=await r.json(),txt=j?.candidates?.[0]?.content?.parts?.[0]?.text||"";
- return {modelName:m,parsed:JSON.parse(txt)};
-}
-async function judgeAnswer(uIn,qObj){
- const qk=quickJudge(uIn,qObj);if(qk.correct) return qk;
- const key=getApiKey();if(!key) return qk;
- const prompt=`クイズの正誤判定。別名・通称・表記ゆれ・ひらがな・単位省略はゆるめに正解(true)とする。\n問題:${qObj.q}\n模範解答:${qObj.a}\n別解:${(qObj.alts||[]).join("、")}\n解答:${uIn}\nJSONのみで返答:{"correct":trueまたはfalse,"reason":"15字以内"}`;
- const cached=safeGet(STORAGE_MODEL_KEY),targets=cached?[cached]:MODELS,ac=new AbortController();
- const limit=new Promise((_,rej)=>setTimeout(()=>{ac.abort();rej(new Error("9秒タイムアウト"))},9000));
- try{const {modelName,parsed}=await Promise.race([firstOk(targets.map(m=>callModel(m,key,prompt,ac.signal))),limit]);ac.abort();safeSet(STORAGE_MODEL_KEY,modelName);return{correct:Boolean(parsed.correct),reason:String(parsed.reason||"")}}
- catch(e){ac.abort();if(cached)safeDel(STORAGE_MODEL_KEY);return{correct:qk.correct,reason:`標準判定（${e?.message||"通信エラー"}）`}}
-}
-
-function getFilteredQuestions(){
- const c=$("cat").value,d=$("qdiff").value;
- return QUESTIONS.filter(q=>(c==="all"||q.c===c)&&(d==="all"||Number(q.d)===Number(d)));
-}
-function refreshCat(){
- const cs=[...new Set(QUESTIONS.map(q=>q.c))];
- const prevCat=$("cat").value;
- $("cat").innerHTML='<option value="all">すべて</option>'+cs.map(c=>`<option>${esc(c)}</option>`).join("");
- if([...$("cat").options].some(o=>o.value===prevCat))$("cat").value=prevCat;
- const avail=getFilteredQuestions().length;
- $("count").textContent=`登録問題：全${QUESTIONS.length}問（現在の条件に合う問題：${avail}問）`;
-}
-$("cat").onchange=refreshCat;
-$("qdiff").onchange=refreshCat;
-
-function loadSavedQ(){try{const s=safeGet(STORAGE_Q_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length){QUESTIONS=p;$("excelMsg").textContent=`保存済みの問題データ（${QUESTIONS.length}問）を読み込みました。`}}}catch(_){}refreshCat()}
-
-async function readXlsx(buf){
- const bytes=new Uint8Array(buf),view=new DataView(buf);let eocd=-1;
- for(let p=bytes.length-22;p>=0;p--)if(view.getUint32(p,true)===0x06054b50){eocd=p;break}
- if(eocd<0) throw new Error("Excelファイル形式が正しくありません。");
- const total=view.getUint16(eocd+10,true),cdOff=view.getUint32(eocd+16,true),dec=new TextDecoder("utf-8"),files={};let ptr=cdOff;
- for(let k=0;k<total;k++){
-  if(view.getUint32(ptr,true)!==0x02014b50)break;
-  const meth=view.getUint16(ptr+10,true),cSz=view.getUint32(ptr+20,true),nLen=view.getUint16(ptr+28,true),eLen=view.getUint16(ptr+30,true),mLen=view.getUint16(ptr+32,true),lOff=view.getUint32(ptr+42,true),name=dec.decode(bytes.slice(ptr+46,ptr+46+nLen));
-  ptr+=46+nLen+eLen+mLen;
-  if(name==="xl/sharedStrings.xml"||name==="xl/worksheets/sheet1.xml"){
-   const lN=view.getUint16(lOff+26,true),lE=view.getUint16(lOff+28,true),start=lOff+30+lN+lE,data=bytes.slice(start,start+cSz);
-   if(meth===0)files[name]=dec.decode(data);
-   else if(meth===8){if(typeof DecompressionStream==="undefined")throw new Error("CSV形式で保存して読み込んでください。");const ds=new DecompressionStream("deflate-raw"),w=ds.writable.getWriter();w.write(data);w.close();files[name]=dec.decode(await new Response(ds.readable).arrayBuffer())}
-  }
- }
- if(!files["xl/worksheets/sheet1.xml"])throw new Error("シート1が見つかりませんでした。");
- const dom=new DOMParser(),shared=[];
- if(files["xl/sharedStrings.xml"])dom.parseFromString(files["xl/sharedStrings.xml"],"application/xml").querySelectorAll("si").forEach(si=>{let t="";si.querySelectorAll("t").forEach(x=>t+=x.textContent);shared.push(t)});
- const rows=[];
- dom.parseFromString(files["xl/worksheets/sheet1.xml"],"application/xml").querySelectorAll("sheetData > row").forEach(r=>{
-  const arr=[];r.querySelectorAll("c").forEach(c=>{
-   const ref=c.getAttribute("r")||"",letS=ref.replace(/[0-9]/g,"");let col=0;for(let x=0;x<letS.length;x++)col=col*26+(letS.charCodeAt(x)-64);const idx=ref?col-1:arr.length,t=c.getAttribute("t"),v=c.querySelector("v");
-   let val="";if(t==="s")val=v?shared[parseInt(v.textContent,10)]||"":"";else if(t==="inlineStr")c.querySelectorAll("t").forEach(tn=>val+=tn.textContent);else if(v)val=v.textContent;
-   arr[idx]=val;
-  });rows.push(arr);
- });return rows;
-}
-function parseCsv(text){
- const rows=[];let r=[],cur="",q=false;
- for(let k=0;k<text.length;k++){const c=text[k],n=text[k+1];if(q){if(c==='"'&&n==='"'){cur+='"';k++}else if(c==='"')q=false;else cur+=c}else{if(c==='"')q=true;else if(c===","){r.push(cur);cur=""}else if(c==="\r"&&n==="\n"){r.push(cur);rows.push(r);r=[];cur="";k++}else if(c==="\n"||c==="\r"){r.push(cur);rows.push(r);r=[];cur=""}else cur+=c}}
- if(cur!==""||r.length){r.push(cur);rows.push(r)}return rows;
-}
-function toQ(rows){
- const out=[];for(let r=0;r<rows.length;r++){const row=rows[r]||[],cat=String(row[0]||"").trim(),q=String(row[1]||"").trim(),a=String(row[2]||"").trim();if(!q||!a)continue;if(r===0&&(cat==="カテゴリー"||q==="問題文"||a==="正解"))continue;const d0=parseInt(String(row[3]||"").trim(),10),d=(!isNaN(d0)&&d0>=1&&d0<=5)?d0:3;out.push({q,a,alts:[],c:cat||"一般",d})}return out;
-}
-$("loadExcelBtn").onclick=()=>$("excelFile").click();
-$("excelFile").onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const rows=f.name.toLowerCase().endsWith(".csv")?parseCsv(await f.text()):await readXlsx(await f.arrayBuffer()),loaded=toQ(rows);if(!loaded.length){$("excelMsg").textContent="有効な問題が見つかりませんでした。";return}QUESTIONS=loaded;safeSet(STORAGE_Q_KEY,JSON.stringify(QUESTIONS));refreshCat();$("excelMsg").textContent=`「${f.name}」から ${QUESTIONS.length}問 を読み込みました！`}
- catch(err){$("excelMsg").textContent="読み込みに失敗しました："+err.message}finally{$("excelFile").value=""}
-};
-$("resetExcelBtn").onclick=()=>{QUESTIONS=[...DEFAULT_QUESTIONS];safeDel(STORAGE_Q_KEY);refreshCat();$("excelMsg").textContent="初期の50問に戻しました。"};
-
-function clearTimers(){clearTimeout(aiT);clearInterval(tick);clearInterval(typeTimer)}
-function startType(t){
- clearInterval(typeTimer);
- qChars=[...t];qCharIdx=0;
- $("question").textContent="";
- resumeType();
-}
-function resumeType(){
- clearInterval(typeTimer);
- if(qCharIdx>=qChars.length){$("question").textContent=qChars.join("");return}
- typeTimer=setInterval(()=>{
-  if(qCharIdx<qChars.length){$("question").textContent+=qChars[qCharIdx++]}
-  else clearInterval(typeTimer);
- },115);
-}
-const pauseType=()=>clearInterval(typeTimer);
-function fullQ(){clearInterval(typeTimer);qCharIdx=qChars.length;if(deck[i])$("question").textContent=deck[i].q}
-
-function clearJoinRetry(){if(joinRetryTimer){clearTimeout(joinRetryTimer);joinRetryTimer=null}}
-function ensurePeer(){
- if(typeof window.Peer!=="undefined")return Promise.resolve(window.Peer);
- if(peerJsLoadingPromise)return peerJsLoadingPromise;
- peerJsLoadingPromise=new Promise((res,rej)=>{
-  const srcs=["https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js","https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"];let k=0;
-  (function next(){if(k>=srcs.length)return rej(new Error("通信ライブラリの読み込みに失敗しました。"));const s=document.createElement("script");s.src=srcs[k++];s.async=true;s.onload=()=>typeof window.Peer!=="undefined"?res(window.Peer):next();s.onerror=next;document.head.appendChild(s)})();
- });return peerJsLoadingPromise;
-}
-function closePeer(){clearJoinRetry();try{if(conn)conn.close()}catch(_){}try{if(peer)peer.destroy()}catch(_){}conn=peer=null;isHost=false;roomCode="";pendingDeck=null;guestConnected=false;joinAttemptCount=0}
-function sendNet(o){if(conn&&conn.open){try{conn.send(o)}catch(_){}}}
-function makeCode(){const ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let k=0;k<4;k++)s+=ch[Math.floor(Math.random()*ch.length)];return s}
-const toPid=c=>"qq20-"+String(c||"").trim().toUpperCase();
-
-function renderHost(txt){
- $("hostStatus").innerHTML=esc(txt)+` <button type="button" id="startOnlineNowBtn" style="padding:6px 12px;font-size:12px" ${guestConnected?"":"disabled"}>${guestConnected?"対戦を開始":"相手参加待ち…"}</button>`;
- const b=$("startOnlineNowBtn");
- if(b)b.onclick=()=>{if(!guestConnected||!conn||!conn.open){renderHost(`まだ相手が参加していません（合言葉: ${roomCode}）`);return}deck=pendingDeck;mode=last="online";i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()};
-}
-function setHostReady(ready,txt){
- guestConnected=Boolean(ready);
- if(txt)renderHost(txt);
- else{const b=$("startOnlineNowBtn");if(b){b.disabled=!guestConnected;b.textContent=guestConnected?"対戦を開始":"相手参加待ち…"}}
-}
-function bindConn(ac){
- conn=ac;
- conn.on("open",()=>{clearJoinRetry();if(isHost){setHostReady(true,`相手と接続完了（合言葉: ${roomCode}）`);sendNet({type:"welcome",room:roomCode})}else{$("joinStatus").textContent=`合言葉「${roomCode}」で接続完了！ホストが開始するのを待っています…`;sendNet({type:"guest_ready",room:roomCode})}});
- conn.on("data",d=>{if(d)handleNet(d)});
- conn.on("close",()=>{if(isHost)setHostReady(false,`相手が切断しました。再接続待ち（合言葉: ${roomCode}）`);else if(mode==="online"){$("joinStatus").textContent="ホストとの接続が切れました。";$("status").textContent="相手との通信が切断されました。"}});
- conn.on("error",e=>{const m=e?.message||"通信エラー";if(isHost)renderHost(`通信エラー: ${m}`);else $("joinStatus").textContent=`接続エラー: ${m}`});
-}
-function tryGuest(code){
- if(isHost||!peer||peer.destroyed)return;
- try{if(conn)conn.close()}catch(_){}conn=null;
- bindConn(peer.connect(toPid(code),{reliable:true}));
- clearJoinRetry();
- joinRetryTimer=setTimeout(()=>{
-  if(!isHost&&peer&&!peer.destroyed&&(!conn||!conn.open)&&joinAttemptCount<4){joinAttemptCount++;$("joinStatus").textContent=`合言葉「${code}」へ再接続中（${joinAttemptCount}回目）…`;tryGuest(code)}
-  else if(!isHost&&(!conn||!conn.open))$("joinStatus").textContent=`合言葉「${code}」に接続できませんでした。ホストの合言葉を確認して「参加する」を押し直してください。`;
- },4000);
-}
-$("createRoomBtn").onclick=async()=>{
- const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);
- if(!nd.length){alert("この条件に合う問題がありません。カテゴリーや難易度を変更してください。");return}
- closePeer();isHost=true;pendingDeck=nd;roomCode=makeCode();$("hostCodeArea").classList.remove("hidden");$("roomCodeDisplay").textContent=roomCode;guestConnected=false;renderHost("通信サーバーへ接続中…");
- try{
-  const P=await ensurePeer();if(!isHost)return;
-  peer=new P(toPid(roomCode),PEER_CONFIG);
-  peer.on("open",()=>{if(isHost)setHostReady(false,`合言葉 ${roomCode} で待機中（相手が入力するまで開始できません）`)});
-  peer.on("connection",inc=>{if(!isHost)return;if(conn&&conn.open&&conn.peer!==inc.peer){try{inc.close()}catch(_){}return}bindConn(inc)});
-  peer.on("disconnected",()=>{if(isHost)setHostReady(false,"サーバー再接続中…");try{peer.reconnect()}catch(_){}});
-  peer.on("error",e=>{const t=e?.type||"";if(t==="unavailable-id"){roomCode=makeCode();$("roomCodeDisplay").textContent=roomCode;setTimeout(()=>$("createRoomBtn").click(),200)}else setHostReady(false,`部屋作成エラー: ${e?.message||t}`)});
- }catch(e){setHostReady(false,e.message||"部屋を作成できませんでした。")}
-};
-$("copyCodeBtn").onclick=()=>{if(!roomCode)return;try{navigator.clipboard?.writeText?.(roomCode).catch(()=>{})}catch(_){}$("copyCodeBtn").textContent="合言葉: "+roomCode;setTimeout(()=>$("copyCodeBtn").textContent="合言葉をコピー",2000)};
-$("joinRoomBtn").onclick=async()=>{
- const code=$("joinCodeInput").value.trim().toUpperCase();if(!code){$("joinStatus").textContent="合言葉を入力してください。";return}
- closePeer();isHost=false;roomCode=code;joinAttemptCount=0;$("joinStatus").textContent=`合言葉「${code}」の部屋へ接続中…`;
- try{
-  const P=await ensurePeer();if(!isHost)return;
-  peer=new P(undefined,PEER_CONFIG);
-  peer.on("open",()=>{if(!isHost)tryGuest(code)});
-  peer.on("disconnected",()=>{if(!isHost&&peer&&!peer.destroyed)try{peer.reconnect()}catch(_){}});
-  peer.on("error",e=>{const t=e?.type||"";$("joinStatus").textContent=t==="peer-unavailable"?`合言葉「${code}」の部屋が見つかりません。`:`接続エラー: ${e?.message||t}`});
- }catch(e){$("joinStatus").textContent=e.message||"通信に接続できませんでした。"}
-};
-
-function handleNet(m){
- if(m.type==="welcome"&&!isHost){$("joinStatus").textContent=`合言葉「${roomCode}」で接続完了！ホストが開始するのを待っています…`;return}
- if(m.type==="guest_ready"&&isHost){setHostReady(true,`相手と接続完了（合言葉: ${roomCode}）`);return}
- if(m.type==="init"){deck=m.deck;mode=last="online";i=ok=ng=pScore=aScore=0;begin();return}
- if(m.type==="buzz"){
-  if(roundDone||locked)return;
-  locked=true;timerPaused=true;pauseType();
-  $("buzz").disabled=true;$("status").textContent="相手が先に解答ボタンを押した！回答中…";
-  return;
- }
- if(m.type==="wrong"){
-  oppLocked=true;
-  playWrongSound();
-  if(myLocked||roundDone){
-   roundDone=true;clearTimers();fullQ();$("buzz").disabled=true;
-   $("status").textContent=`2人とも不正解！正解は「${deck[i].a}」`;finishQ();
-  }else{
-   locked=false;timerPaused=false;
-   if(remSec<5)remSec=5;
-   resumeType();
-   $("buzz").disabled=false;
-   $("status").textContent="相手は不正解！問題文が再開しました。あなたが「解答する」を押せます！";
-  }
-  return;
- }
- if(m.type==="correct"){
-  if(roundDone)return;
-  roundDone=true;locked=true;clearTimers();
-  playCorrectSound();
-  aScore+=100;$("as").textContent=`相手：${aScore} pt`;$("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();
-  $("status").innerHTML=`相手が正解！ +100 pt（正解：${deck[i].a}）`+(m.reason?`<div class="reason">判定メモ：${m.reason}</div>`:"");finishQ();return;
- }
- if(m.type==="next_ready"){oppNextReady=true;if(myNextReady)proceedNextOnline();else $("next").textContent="次の問題へ（相手待機済み）→";return}
- if(m.type==="rematch"&&isHost){const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);if(!nd.length)return;deck=nd;i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}
-}
-function proceedNextOnline(){if(i<deck.length-1){i++;loadQ()}else finish()}
-
-function selectMode(m){
- if(m==="online"){$("hostStatus").textContent="未作成";$("hostCodeArea").classList.add("hidden");$("joinStatus").textContent="";screen("online");return}
- mode=last=m;deck=shuffle(getFilteredQuestions()).slice(0,+$("round").value);
- if(!deck.length){alert("この条件に合う問題がありません。カテゴリーや難易度を変更してください。");return}
- i=ok=ng=pScore=aScore=0;lv=+$("level").value;
- $("introTitle").textContent=m==="solo"?"ソロモード":"VS AI";
- $("introLead").textContent=m==="solo"?"自分のペースで記述式の問題に回答します。":"問題文が1文字ずつ表示されます。わかった時点で「解答する」を押してください。";
- $("rules").innerHTML=m==="solo"?"<li>問題文を読み、答えを入力します。</li><li>表記ゆれや言い換えはAIがゆるめに判定します。</li><li>全問終了後に正答数を表示します。</li>":`<li>問題文が1文字ずつ表示されます。</li><li>「解答する」を押すとタイマーと文字送りが一時停止し、不正解の場合は再開します。</li><li>AIが先に押して正解したら、その問題は終了です。</li><li>AIが不正解なら、あなたに回答権が移ります。</li><li>AI Lv.${lv}：回答まで ${[[8,12],[6,10],[4,8],[2,6],[1,4]][lv-1].join("〜")}秒</li>`;
- $("introInfo").textContent=`${deck.length}問 · ${$("cat").selectedOptions[0].textContent} · ${$("qdiff").selectedOptions[0].textContent}`;screen("intro");
-}
-function begin(){screen("game");$("modeTag").textContent=mode==="solo"?"ソロ":mode==="online"?`オンライン (${roomCode})`:"VS AI";loadQ()}
-function loadQ(){
- clearTimers();locked=canAnswer=judging=myLocked=oppLocked=roundDone=myNextReady=oppNextReady=timerPaused=false;
- remSec=15;
- const q=deck[i],opp=mode==="online"?"相手":"AI";
- $("progress").textContent=`${i+1} / ${deck.length}`;$("qnum").textContent=String(i+1).padStart(2,"0");$("bar").style.width=`${i/deck.length*100}%`;
- $("category").textContent=q.c;$("difficulty").textContent=`問題難易度 ${q.d}/5`;$("status").innerHTML="";
- $("next").classList.add("hidden");$("next").disabled=false;$("next").textContent="次の問題 →";
- $("scoreText").textContent=mode==="solo"?`正解 ${ok} / ${i}`:`あなた ${pScore} pt · ${opp} ${aScore} pt`;
- $("solo").classList.toggle("hidden",mode!=="solo");$("versus").classList.toggle("hidden",mode==="solo");
- $("soloInput").value="";$("soloInput").disabled=$("soloSend").disabled=false;$("vinput").value="";$("vanswer").classList.add("hidden");
- if(mode==="solo"){qChars=[...q.q];$("question").textContent=q.q;$("soloInput").focus()}
- else{$("ps").textContent=`あなた：${pScore} pt`;$("as").textContent=`${opp}：${aScore} pt`;$("aiName").textContent=mode==="online"?"友達と対戦中":`AI Lv.${lv}`;$("buzz").disabled=false;$("clock").textContent="15.0";startType(q.q);race()}
-}
-function renderVerdict(isOk,q,reason){const main=isOk?`正解！（模範解答：${q.a}）`:`不正解。正解は「${q.a}」`;$("status").innerHTML=reason?`${main}<div class="reason">判定メモ：${reason}</div>`:main}
-
-async function soloAnswer(){
- if(locked||judging)return;const v=$("soloInput").value.trim();if(!v){$("status").textContent="答えを入力してください。";return}
- locked=judging=true;$("soloInput").disabled=$("soloSend").disabled=true;$("status").textContent="AIが判定中…";
- const q=deck[i],res=await judgeAnswer(v,q);judging=false;
- if(res.correct){ok++;playCorrectSound();renderVerdict(true,q,res.reason)}else{ng++;playWrongSound();renderVerdict(false,q,res.reason)}
- $("scoreText").textContent=`正解 ${ok} / ${i+1}`;$("next").classList.remove("hidden");
-}
-
-function scheduleAiBuzz(){
- clearTimeout(aiT);
- if(mode!=="ai"||locked||roundDone)return;
- const r=[[8,12],[6,10],[4,8],[2,6],[1,4]][lv-1],wait=(r[0]+Math.random()*(r[1]-r[0]))*1000;
- aiT=setTimeout(()=>{
-  if(locked||roundDone||timerPaused||judging||canAnswer)return;
-  locked=true;timerPaused=true;pauseType();$("buzz").disabled=true;playBuzzSound();
-  $("status").textContent="AIが先に解答権を取った！回答中…";
-  setTimeout(()=>{
-   if(roundDone)return;
-   if(Math.random()<.72){
-    roundDone=true;clearTimers();aScore+=100;playCorrectSound();fullQ();
-    $("status").textContent=`AIが正解！ +100 pt（正解：${deck[i].a}）`;$("as").textContent=`AI：${aScore} pt`;finishQ();
-   }else{
-    playWrongSound();
-    timerPaused=false;
-    if(remSec<5)remSec=5;
-    resumeType();
-    $("buzz").disabled=false;
-    $("status").textContent="AIは不正解！問題文が再開しました。あなたに回答権！";
-    answerField();
-   }
-  },600);
- },wait);
-}
-
-function race(){
- window._graceStart=null;let lastTick=Date.now();
- tick=setInterval(()=>{
-  const now=Date.now(),dt=(now-lastTick)/1000;lastTick=now;
-  if(!timerPaused&&!judging&&!roundDone){
-   remSec=Math.max(0,remSec-dt);
-  }
-  $("clock").textContent=remSec.toFixed(1);
-  if(remSec<=0&&!roundDone&&!canAnswer&&!judging&&!timerPaused){
-   if(!window._graceStart)window._graceStart=now;
-   if(now-window._graceStart>=2000){
-    window._graceStart=null;clearTimers();roundDone=locked=true;canAnswer=false;
-    $("buzz").disabled=true;$("vanswer").classList.add("hidden");fullQ();playWrongSound();
-    $("status").textContent=`時間切れ！正解は「${deck[i].a}」`;finishQ();
-   }
-  }else{
-   window._graceStart=null;
-  }
- },60);
- scheduleAiBuzz();
-}
-function buzz(){
- if(locked||roundDone||myLocked)return;
- locked=true;timerPaused=true;pauseType();clearTimeout(aiT);
- playBuzzSound();
- if(mode==="online")sendNet({type:"buzz"});
- $("buzz").disabled=true;
- $("status").textContent="タイマー停止中・回答権を獲得！答えを入力してください。";
- answerField();
-}
-function answerField(){canAnswer=true;$("vanswer").classList.remove("hidden");$("vinput").value="";$("vinput").focus()}
-
-async function versusAnswer(){
- if(!canAnswer||judging||roundDone)return;const v=$("vinput").value.trim();if(!v){$("status").textContent="答えを入力してください。";return}
- canAnswer=false;judging=true;$("vanswer").classList.add("hidden");$("status").textContent="AIが判定中…";
- const q=deck[i],res=await judgeAnswer(v,q);judging=false;if(roundDone)return;
- if(mode==="online"){
-  if(res.correct){
-   roundDone=true;clearTimers();pScore+=100;$("ps").textContent=`あなた：${pScore} pt`;fullQ();playCorrectSound();
-   const m=`正解！ +100 pt（模範解答：${q.a}）`;
-   $("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${res.reason}</div>`:m;sendNet({type:"correct",reason:res.reason});finishQ();
-  }else{
-   myLocked=true;$("buzz").disabled=true;playWrongSound();sendNet({type:"wrong"});
-   if(oppLocked){
-    roundDone=true;clearTimers();fullQ();
-    $("status").innerHTML=`不正解！2人とも不正解のため正解は「${q.a}」`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");finishQ();
-   }else{
-    locked=false;timerPaused=false;
-    if(remSec<5)remSec=5;
-    resumeType();
-    $("status").innerHTML=`不正解！問題文が再開しました（相手の回答を待っています…）`+(res.reason?`<div class="reason">判定メモ：${res.reason}</div>`:"");
-   }
-  }
-  return;
- }
- if(res.correct){
-  roundDone=true;clearTimers();pScore+=100;fullQ();playCorrectSound();
-  const m=`正解！ +100 pt（模範解答：${q.a}）`;
-  $("status").innerHTML=res.reason?`${m}<div class="reason">判定メモ：${res.reason}</div>`:m;
-  $("ps").textContent=`あなた：${pScore} pt`;finishQ();
- }else{
-  playWrongSound();
-  renderVerdict(false,q,res.reason);
-  $("ps").textContent=`あなた：${pScore} pt`;
-  locked=false;timerPaused=false;
-  if(remSec<5)remSec=5;
-  resumeType();
-  $("buzz").disabled=false;
-  scheduleAiBuzz();
- }
-}
-function finishQ(){const opp=mode==="online"?"相手":"AI";$("scoreText").textContent=`あなた ${pScore} pt · ${opp} ${aScore} pt`;$("next").classList.remove("hidden")}
-function nextQ(){if(mode==="online"){if(myNextReady)return;myNextReady=true;$("next").disabled=true;$("next").textContent="相手の準備待ち…";sendNet({type:"next_ready"});if(oppNextReady)proceedNextOnline();return}if(i<deck.length-1){i++;loadQ()}else finish()}
-function finish(){clearTimers();screen("result");const opp=mode==="online"?"相手":"AI";if(mode==="solo"){$("resultTitle").textContent="学習結果";$("resultScore").textContent=`${ok} / ${deck.length}`;$("resultDetail").textContent=`正解 ${ok}問・不正解 ${ng}問 · 正答率 ${Math.round(ok/deck.length*100)}%`}else{$("resultTitle").textContent=pScore>aScore?"あなたの勝ち！":pScore<aScore?`${opp}の勝ち`:"引き分け";$("resultScore").textContent=`${pScore} - ${aScore}`;$("resultDetail").textContent=`あなた ${pScore} pt ／ ${opp} ${aScore} pt`}}
-
-document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
-$("introBack").onclick=()=>screen("home");$("start").onclick=begin;$("soloSend").onclick=soloAnswer;$("soloInput").onkeydown=e=>{if(e.key==="Enter")soloAnswer()};
-$("buzz").onclick=buzz;$("vsend").onclick=versusAnswer;$("vinput").onkeydown=e=>{if(e.key==="Enter")versusAnswer()};$("next").onclick=nextQ;
-$("quit").onclick=()=>{clearTimers();if(mode==="online")closePeer();screen("home")};$("onlineBack").onclick=()=>{closePeer();screen("home")};$("homeBtn").onclick=()=>{if(mode==="online")closePeer();screen("home")};
-$("retry").onclick=()=>{if(mode==="online"){if(isHost){const nd=shuffle(getFilteredQuestions()).slice(0,+$("round").value);if(!nd.length)return;deck=nd;i=ok=ng=pScore=aScore=0;sendNet({type:"init",deck});begin()}else{sendNet({type:"rematch"});$("resultDetail").textContent="ホストの再戦開始を待っています…"}return}selectMode(last)};
-syncSoundUI();updateKeyUI();loadSavedQ();
-</script></body></html>
