@@ -91,7 +91,7 @@
  <div id="status" class="status" aria-live="polite"></div><div class="row"><span id="scoreText" class="muted"></span><button id="next" class="hidden">次の問題 →</button></div></div></section>
 
 <section id="result" class="screen"><div class="panel result"><div class="eyebrow">MATCH RESULT</div><h2 id="resultTitle"></h2><div class="big" id="resultScore"></div><p id="resultDetail" class="muted"></p><button id="retry">もう一度</button> <button class="sub" id="homeBtn">メニューへ</button></div></section>
-</main><footer>QUICK QUIZ · Ver.21</footer>
+</main><footer>QUICK QUIZ · Ver.22</footer>
 
 <script>
 const DEFAULT_QUESTIONS=[
@@ -117,6 +117,7 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 const getApiKey=()=>(safeGet(STORAGE_API_KEY)||"").trim();
 
+/* ===== 効果音（Web Audio API） ===== */
 let audioCtx=null;
 function getAudioCtx(){
  if(!soundOn)return null;
@@ -146,7 +147,9 @@ function playWrongSound(){
  playTone(220,0.18,"sawtooth",0,0.12);
  playTone(164.81,0.28,"sawtooth",0.15,0.12);
 }
-function playBuzzSound(){playTone(440,0.08,"sine",0,0.1)}
+function playBuzzSound(){
+ playTone(440,0.08,"sine",0,0.1);
+}
 function syncSoundUI(){
  soundOn=safeGet(STORAGE_SOUND_KEY)!=="off";
  $("soundToggle").textContent=soundOn?"効果音：ON":"効果音：OFF";
@@ -182,9 +185,17 @@ function quickJudge(uIn,qObj){
  for(const ans of cands){const ha=hira(norm(ans));if(!ha)continue;if(hu===ha)return{correct:true,reason:"表記ゆれ一致"};if(ha.length>=2&&hu.length>=2&&(ha.includes(hu)||hu.includes(ha))&&Math.abs(ha.length-hu.length)<=3)return{correct:true,reason:"許容範囲で一致"}}
  return {correct:false,reason:""};
 }
+function firstOk(ps){return new Promise((res,rej)=>{let errs=[],p=ps.length;if(!p)return rej(new Error("モデル未指定"));ps.forEach((x,idx)=>Promise.resolve(x).then(res,e=>{errs[idx]=e;if(--p===0)rej(errs[0]||new Error("通信エラー"))}))})}
 async function callModel(m,key,prompt,sig){
  const bodyObj={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0,maxOutputTokens:120,responseMimeType:"application/json"}};
- const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`,{method:"POST",signal:sig,headers:{"Content-Type":"application/json"},body:JSON.stringify(bodyObj)});
+ const isAq=String(key||"").startsWith("AQ.");
+ const url=isAq
+  ?`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`
+  :`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+ const headers=isAq
+  ?{"Content-Type":"application/json","x-goog-api-key":key}
+  :{"Content-Type":"application/json"};
+ const r=await fetch(url,{method:"POST",signal:sig,headers,body:JSON.stringify(bodyObj)});
  if(!r.ok) throw new Error(`HTTP ${r.status}`);
  const j=await r.json(),txt=j?.candidates?.[0]?.content?.parts?.[0]?.text||"";
  const cleaned=txt.replace(/^```json\s*|\s*```$/g,"").trim();
